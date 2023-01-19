@@ -16,6 +16,9 @@ const MenuIconButton = (props: ButtonProps): JSX.Element => (
 			'&:hover': {
 				backgroundColor: muiPalette.primary.dark,
 			},
+			'& .MuiTouchRipple-child': {
+				backgroundColor: muiPalette.primary.light,
+			},
 		}}
 	></Button>
 );
