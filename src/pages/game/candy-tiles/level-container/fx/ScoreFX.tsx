@@ -3,18 +3,20 @@ import { useEffect, useRef } from 'react';
 import { useSetRecoilState } from 'recoil';
 import { COLUMN_NUMBER, ROW_NUMBER } from '../../../../../config';
 import candyHexColors from '../../../../../data/candy-hex-colors';
-import { scoreFxListState } from '../../atoms/scoreFxList';
+import { getItemColumnIndex, getItemRowIndex } from '../../../../../game-algorithms/tile-matching';
+import { levelFxListState } from '../../atoms/levelFxList';
 
 type ScoreFXProps = {
 	score: number;
 	color: CandyColor;
-	position: [number, number];
+	index: number;
 	id: string;
 };
 
-const ScoreFX = ({ score, color, position, id }: ScoreFXProps) => {
-	const setScoreFxList = useSetRecoilState(scoreFxListState);
+const ScoreFX = ({ score, color, index, id }: ScoreFXProps) => {
+	const setLevelFxList = useSetRecoilState(levelFxListState);
 	const scoreElementRef = useRef<HTMLElement | null>(null);
+	const position = [(getItemColumnIndex(index) - 1) * 100, (getItemRowIndex(index) - 1) * 100];
 
 	useEffect(() => {
 		animateScore();
@@ -27,13 +29,13 @@ const ScoreFX = ({ score, color, position, id }: ScoreFXProps) => {
 			opacity: [1, 0],
 			duration: 500,
 			easing: 'linear',
-			complete: () => setScoreFxList(list => list.filter(x => x.key !== id)),
+			complete: () => setLevelFxList((list) => list.filter((x) => x.key !== id)),
 		});
 	};
 
 	return (
 		<div
-			className='absolute flex'
+			className="absolute flex"
 			style={{
 				transform: `translate(${position[0]}%, ${position[1]}%)`,
 				width: `calc(100%/${COLUMN_NUMBER})`,
@@ -42,7 +44,7 @@ const ScoreFX = ({ score, color, position, id }: ScoreFXProps) => {
 		>
 			<span
 				ref={scoreElementRef}
-				className='text-[200%] font-bold text-center m-auto font-YellowCandy'
+				className="text-[200%] font-bold text-center m-auto font-YellowCandy"
 				style={{
 					color: candyHexColors[color],
 				}}
